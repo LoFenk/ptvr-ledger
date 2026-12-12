@@ -1,0 +1,11 @@
+/bin/
+/ptvr-ledger
+/lab/
+*.test
+*.out
+*.key
+*.pem
+*.db
+*_key.json
+priv_validator_state.json
+.DS_Store
