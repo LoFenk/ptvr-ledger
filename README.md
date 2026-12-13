@@ -6,11 +6,10 @@ Local consensus experiment for byte-denominated bandwidth credits. The streaming
 
 ## Try the chain
 
-From the workspace root on this Mac, use the existing binary.
+From this repository, use Go 1.26 or newer.
 
 ~~~sh
-source ./env.sh
-ptvr-ledger demo
+go run ./cmd/ptvr-ledger demo
 ~~~
 
 The demo creates fresh keys and starts four nodes. It funds one synthetic viewer with 1,000,000 test bytes. The viewer reserves and pays 480,000 bytes to a relay for publisher A. One validator goes offline. The relay then spends 200,000 bytes watching publisher B. The remaining balances are 520,000 for the first viewer, 280,000 for the relay, and 200,000 for B.
@@ -21,10 +20,10 @@ Supply an unused filename to `ptvr-ledger demo` to keep a public proof. The comm
 
 ## Verify a recorded payment offline
 
-Run from the workspace root after sourcing `env.sh`.
+From this repository, verify the included certificate against its network and transaction identifiers.
 
 ~~~sh
-ptvr-ledger verify ptvr-ledger/testdata/payment.json \
+go run ./cmd/ptvr-ledger verify testdata/payment.json \
   53f413a53564baff05a49d552761309a957e4f160574ea77368d14acaa884700 \
   03b600bdd46ae7fe0e439a86d0ad100200cbf70729b7672e34a26d7ef755895b
 ~~~
@@ -44,7 +43,7 @@ PTVR_QUORUM_TEST=1 go test -race -count=1 -timeout 100s ./...
 python3 -B tests/stream.py
 ~~~
 
-The final two tests require loopback sockets. The Python integration test also requires a sibling [ptvr-node release build](../ptvr-node/README.md) and FFmpeg. It starts two distinct publishers sequentially with temporary profiles. It fetches two complete fragments from each feed, verifies the observed payload sizes and local seller balances, and shuts down the media nodes before replaying the announcement data on a fresh chain.
+The final two tests require loopback sockets. The Python integration test also requires a sibling [ptvr-node release build](https://github.com/LoFenk/ptvr-node) and FFmpeg. It starts two distinct publishers sequentially with temporary profiles. It fetches two complete fragments from each feed, verifies the observed payload sizes and local seller balances, and shuts down the media nodes before replaying the announcement data on a fresh chain.
 
 You can replay two saved announcements manually. Export each with `ptvr --json stream manifest "$STREAM_ID"` on a receiver while the feed is live. Save each JSON response to its own file and run `ptvr-ledger replay first.json second.json`. Choose different publishers and a first window large enough to pay for the second.
 
