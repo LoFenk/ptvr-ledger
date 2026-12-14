@@ -1,4 +1,4 @@
-# PeerTubeVR credit ledger
+# Pepper Tube VR credit ledger
 
 Local consensus experiment for byte-denominated bandwidth credits. The streaming engine remains Rust. A separate Go application embeds CometBFT 0.38.27 and uses its in-process ABCI interface. The executable can run a disposable four-validator chain, replay the sizes and hashes in two signed Rust announcements and verify a saved payment certificate offline.
 
